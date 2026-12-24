@@ -1,5 +1,5 @@
 // Darren Finance service worker — offline cache. Content is encrypted; this only caches the encrypted shell.
-const CACHE='darren-finance-v2-autolock-5eecd3a72b0f';
+const CACHE='darren-finance-v2-autolock-ec52d069f5fc';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon-32.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
